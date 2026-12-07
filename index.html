@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Observatórios do NeuroLab</title>
+<meta name="description" content="Mapas interativos feitos pelo NeuroLab (Instituto de Física, UFAL): Meninas nas Ciências, INCT NeuroComp e Ciência Pioneira.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  /* Identidade do NeuroLab: Neuro cinza #8d99ae, Lab rosa #d1495b, nós azul-marinho; fundo cinza-claro e moldura fina. */
+  :root {
+    --cinza: #8d99ae;
+    --rosa: #d1495b;
+    --marinho: #0a0a5e;
+    --fundo: #edf2f4;
+    --moldura: #bdc6d1;
+    --texto: #2b2d42;
+    --texto-suave: #5c677d;
+    --cartao: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font-family: "Open Sans", system-ui, sans-serif; color: var(--texto); background: var(--fundo);
+    line-height: 1.55; font-size: 16px;
+  }
+  .moldura {
+    max-width: 1080px; margin: 24px auto; padding: 32px 24px 40px;
+    border: 4px solid var(--cinza); outline: 3px solid var(--moldura); outline-offset: -12px;
+    background: var(--fundo);
+  }
+  header { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; padding: 8px 8px 0; }
+  header img { width: 220px; height: auto; }
+  header h1 {
+    font-family: "Poppins", sans-serif; font-weight: 700; font-size: 2.1rem; line-height: 1.15;
+    color: var(--rosa); margin: 0 0 8px;
+  }
+  header p { margin: 0; color: var(--texto-suave); max-width: 560px; }
+  .cartoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 36px; padding: 0 8px; }
+  .cartao {
+    background: var(--cartao); border: 1px solid var(--moldura); border-top: 6px solid var(--rosa);
+    border-radius: 14px; padding: 22px 22px 20px; display: flex; flex-direction: column; gap: 10px;
+    text-decoration: none; color: inherit; transition: transform .15s, box-shadow .15s;
+  }
+  .cartao:nth-child(2) { border-top-color: var(--marinho); }
+  .cartao:nth-child(3) { border-top-color: var(--cinza); }
+  .cartao:hover, .cartao:focus-visible { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(43,45,66,.12); outline: none; }
+  .cartao h2 { font-family: "Poppins", sans-serif; font-weight: 600; font-size: 1.3rem; margin: 0; color: var(--texto); }
+  .cartao p { margin: 0; color: var(--texto-suave); font-size: .95rem; }
+  .cartao .fonte { font-size: .82rem; }
+  .cartao .ir { margin-top: auto; padding-top: 6px; font-family: "Poppins", sans-serif; font-weight: 600; color: var(--rosa); }
+  footer { margin-top: 40px; padding: 0 8px; color: var(--texto-suave); font-size: .9rem; }
+  footer a { color: var(--rosa); font-weight: 600; text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  @media (max-width: 640px) {
+    .moldura { margin: 12px; padding: 24px 12px 32px; }
+    header img { width: 170px; }
+    header h1 { font-size: 1.6rem; }
+  }
+</style>
+</head>
+<body>
+<div class="moldura">
+  <header>
+    <img src="logo-neurolab.png" alt="NeuroLab">
+    <div>
+      <h1>Observatórios</h1>
+      <p>Mapas interativos feitos pelo NeuroLab, do Instituto de Física da UFAL, para mostrar onde estão pessoas e projetos de ciência no Brasil. Escolha um mapa.</p>
+    </div>
+  </header>
+
+  <main class="cartoes">
+    <a class="cartao" href="https://fernandaselingardimatias.github.io/BrilhanteMenteObservatorio/">
+      <h2>Meninas nas Ciências</h2>
+      <p>Onde atuam os projetos Meninas nas Ciências Exatas, Engenharias e Computação, por estado.</p>
+      <p class="fonte">Chamada CNPq/MCTI/MMulheres nº 31/2023 · 126 projetos aprovados</p>
+      <span class="ir">Abrir o mapa →</span>
+    </a>
+    <a class="cartao" href="https://fernandaselingardimatias.github.io/INCTNeuroCompObservatorio/">
+      <h2>INCT NeuroComp</h2>
+      <p>Onde estão os pesquisadores principais do INCT de Computação Neural, com seus grupos, canais e projetos de extensão.</p>
+      <p class="fonte">Dados do site do INCT NeuroComp</p>
+      <span class="ir">Abrir o mapa →</span>
+    </a>
+    <a class="cartao" href="https://fernandaselingardimatias.github.io/CienciaPioneiraObservatorio/">
+      <h2>Ciência Pioneira</h2>
+      <p>Onde estão os pesquisadores e bolsistas apoiados pelo Ciência Pioneira, por estado, instituição e área.</p>
+      <p class="fonte">Dados públicos de cienciapioneira.org · iniciativa independente</p>
+      <span class="ir">Abrir o mapa →</span>
+    </a>
+  </main>
+
+  <footer>
+    NeuroLab · Instituto de Física · Universidade Federal de Alagoas ·
+    <a href="https://www.instagram.com/neurolab.if.ufal/">@neurolab.if.ufal</a> ·
+    <a href="https://www.instagram.com/brilhantementeufal/">@brilhantementeufal</a>
+  </footer>
+</div>
+</body>
+</html>
